@@ -1,0 +1,442 @@
+[
+  {
+    "Month": "Jan",
+    "Day": "Mon",
+    "Absences": 1.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 1
+  },
+  {
+    "Month": "Jan",
+    "Day": "Tue",
+    "Absences": 1.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 1
+  },
+  {
+    "Month": "Jan",
+    "Day": "Wed",
+    "Absences": 1.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 1
+  },
+  {
+    "Month": "Jan",
+    "Day": "Thu",
+    "Absences": 0.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 1
+  },
+  {
+    "Month": "Jan",
+    "Day": "Fri",
+    "Absences": 0.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 1
+  },
+  {
+    "Month": "Feb",
+    "Day": "Mon",
+    "Absences": 1.5,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Feb",
+    "Day": "Tue",
+    "Absences": 0.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Feb",
+    "Day": "Wed",
+    "Absences": 0.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Feb",
+    "Day": "Thu",
+    "Absences": 1.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 1,
+    "Attendance": 3
+  },
+  {
+    "Month": "Feb",
+    "Day": "Fri",
+    "Absences": 0.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Mar",
+    "Day": "Mon",
+    "Absences": 2.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Mar",
+    "Day": "Tue",
+    "Absences": 1.0,
+    "LateArrivals": 4,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Mar",
+    "Day": "Wed",
+    "Absences": 2.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Mar",
+    "Day": "Thu",
+    "Absences": 1.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Mar",
+    "Day": "Fri",
+    "Absences": 1.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Apr",
+    "Day": "Mon",
+    "Absences": 1.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Apr",
+    "Day": "Tue",
+    "Absences": 2.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Apr",
+    "Day": "Wed",
+    "Absences": 1.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Apr",
+    "Day": "Thu",
+    "Absences": 0.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 5
+  },
+  {
+    "Month": "Apr",
+    "Day": "Fri",
+    "Absences": 0.5,
+    "LateArrivals": 0,
+    "EarlyDepartures": 1,
+    "Attendance": 4
+  },
+  {
+    "Month": "May",
+    "Day": "Mon",
+    "Absences": 1.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "May",
+    "Day": "Tue",
+    "Absences": 1.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "May",
+    "Day": "Wed",
+    "Absences": 1.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "May",
+    "Day": "Thu",
+    "Absences": 2.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "May",
+    "Day": "Fri",
+    "Absences": 2.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Jun",
+    "Day": "Mon",
+    "Absences": 2.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 1,
+    "Attendance": 2
+  },
+  {
+    "Month": "Jun",
+    "Day": "Tue",
+    "Absences": 1.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Jun",
+    "Day": "Wed",
+    "Absences": 0.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Jun",
+    "Day": "Thu",
+    "Absences": 0.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Jun",
+    "Day": "Fri",
+    "Absences": 0.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Jul",
+    "Day": "Mon",
+    "Absences": 1.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Jul",
+    "Day": "Tue",
+    "Absences": 1.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Jul",
+    "Day": "Wed",
+    "Absences": 0.0,
+    "LateArrivals": 5,
+    "EarlyDepartures": 0,
+    "Attendance": 5
+  },
+  {
+    "Month": "Jul",
+    "Day": "Thu",
+    "Absences": 1.0,
+    "LateArrivals": 3,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Jul",
+    "Day": "Fri",
+    "Absences": 1.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Aug",
+    "Day": "Mon",
+    "Absences": 1.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Aug",
+    "Day": "Tue",
+    "Absences": 0.0,
+    "LateArrivals": 3,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Aug",
+    "Day": "Wed",
+    "Absences": 0.0,
+    "LateArrivals": 3,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Aug",
+    "Day": "Thu",
+    "Absences": 0.0,
+    "LateArrivals": 3,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Aug",
+    "Day": "Fri",
+    "Absences": 0.0,
+    "LateArrivals": 3,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Sep",
+    "Day": "Mon",
+    "Absences": 0.0,
+    "LateArrivals": 4,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Sep",
+    "Day": "Tue",
+    "Absences": 2.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 1,
+    "Attendance": 3
+  },
+  {
+    "Month": "Sep",
+    "Day": "Wed",
+    "Absences": 2.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Sep",
+    "Day": "Thu",
+    "Absences": 2.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Sep",
+    "Day": "Fri",
+    "Absences": 2.0,
+    "LateArrivals": 1,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Oct",
+    "Day": "Mon",
+    "Absences": 2.0,
+    "LateArrivals": 2,
+    "EarlyDepartures": 0,
+    "Attendance": 2
+  },
+  {
+    "Month": "Oct",
+    "Day": "Tue",
+    "Absences": 0.0,
+    "LateArrivals": 3,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Oct",
+    "Day": "Wed",
+    "Absences": 0.5,
+    "LateArrivals": 3,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Oct",
+    "Day": "Thu",
+    "Absences": 0.0,
+    "LateArrivals": 4,
+    "EarlyDepartures": 0,
+    "Attendance": 4
+  },
+  {
+    "Month": "Oct",
+    "Day": "Fri",
+    "Absences": 1.0,
+    "LateArrivals": 3,
+    "EarlyDepartures": 0,
+    "Attendance": 3
+  },
+  {
+    "Month": "Nov",
+    "Day": "Mon",
+    "Absences": 1.5,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 0
+  },
+  {
+    "Month": "Nov",
+    "Day": "Tue",
+    "Absences": 1.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 0
+  },
+  {
+    "Month": "Nov",
+    "Day": "Wed",
+    "Absences": 1.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 0
+  },
+  {
+    "Month": "Nov",
+    "Day": "Thu",
+    "Absences": 1.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 0
+  },
+  {
+    "Month": "Nov",
+    "Day": "Fri",
+    "Absences": 2.0,
+    "LateArrivals": 0,
+    "EarlyDepartures": 0,
+    "Attendance": 0
+  }
+]

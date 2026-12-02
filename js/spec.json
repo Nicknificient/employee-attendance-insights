@@ -1,0 +1,900 @@
+{
+  "monthly_leave_bar": {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "data": {
+      "url": "data/monthly_summary.json"
+    },
+    "width": "container",
+    "height": 290,
+    "autosize": {
+      "type": "fit",
+      "contains": "padding"
+    },
+    "layer": [
+      {
+        "transform": [
+          {
+            "fold": [
+              "Annual",
+              "Sick",
+              "NoPay",
+              "Emergency"
+            ],
+            "as": [
+              "LeaveType",
+              "Days"
+            ]
+          },
+          {
+            "calculate": "datum.LeaveType === 'Annual' ? 'Annual Leave' : datum.LeaveType === 'Sick' ? 'Sick Leave' : datum.LeaveType === 'NoPay' ? 'No Pay Leave' : 'Emergency Leave'",
+            "as": "TypeLabel"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "cornerRadiusTopLeft": 3,
+          "cornerRadiusTopRight": 3
+        },
+        "encoding": {
+          "x": {
+            "field": "Month",
+            "type": "ordinal",
+            "sort": [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug",
+              "Sep",
+              "Oct",
+              "Nov"
+            ],
+            "axis": {
+              "labelAngle": 0,
+              "title": null,
+              "labelFontSize": 11
+            }
+          },
+          "y": {
+            "field": "Days",
+            "type": "quantitative",
+            "axis": {
+              "title": "Leave Days",
+              "gridColor": "#EEE9E1",
+              "labelFontSize": 10
+            }
+          },
+          "color": {
+            "field": "TypeLabel",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Annual Leave",
+                "Sick Leave",
+                "No Pay Leave",
+                "Emergency Leave"
+              ],
+              "range": [
+                "#0072B2",
+                "#E69F00",
+                "#D55E00",
+                "#CC79A7"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "title": null,
+              "labelFontSize": 11
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Month",
+              "title": "Month"
+            },
+            {
+              "field": "TypeLabel",
+              "title": "Leave Type"
+            },
+            {
+              "field": "Days",
+              "title": "Days",
+              "format": ".1f"
+            },
+            {
+              "field": "TotalLeave",
+              "title": "Month Total",
+              "format": ".1f"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "values": [
+            {
+              "benchmark": 2.0
+            }
+          ]
+        },
+        "mark": {
+          "type": "rule",
+          "color": "#555555",
+          "strokeDash": [
+            5,
+            4
+          ],
+          "strokeWidth": 1.6
+        },
+        "encoding": {
+          "y": {
+            "field": "benchmark",
+            "type": "quantitative"
+          }
+        }
+      },
+      {
+        "data": {
+          "values": [
+            {
+              "Month": "Aug",
+              "benchmark": 2.0,
+              "label": "Org Benchmark (~2.0d/mo)"
+            }
+          ]
+        },
+        "mark": {
+          "type": "text",
+          "dy": -8,
+          "fontSize": 10,
+          "fontWeight": 600,
+          "color": "#555555"
+        },
+        "encoding": {
+          "x": {
+            "field": "Month",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "benchmark",
+            "type": "quantitative"
+          },
+          "text": {
+            "field": "label"
+          }
+        }
+      }
+    ],
+    "config": {
+      "font": "DM Sans",
+      "background": "transparent",
+      "view": {
+        "stroke": "transparent"
+      },
+      "axis": {
+        "labelColor": "#555",
+        "domainColor": "#DDD6CC",
+        "tickColor": "#DDD6CC"
+      }
+    }
+  },
+  "dow_heatmap": {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "data": {
+      "url": "data/dow_heatmap.json"
+    },
+    "width": "container",
+    "height": 255,
+    "autosize": {
+      "type": "fit",
+      "contains": "padding"
+    },
+    "mark": {
+      "type": "rect",
+      "stroke": "#FFFFFF",
+      "strokeWidth": 2,
+      "cornerRadius": 3
+    },
+    "encoding": {
+      "x": {
+        "field": "Month",
+        "type": "ordinal",
+        "sort": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov"
+        ],
+        "axis": {
+          "labelAngle": 0,
+          "title": null,
+          "labelFontSize": 11
+        }
+      },
+      "y": {
+        "field": "Day",
+        "type": "ordinal",
+        "sort": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ],
+        "axis": {
+          "title": null,
+          "labelFontSize": 11
+        }
+      },
+      "color": {
+        "field": "Absences",
+        "type": "quantitative",
+        "scale": {
+          "range": [
+            "#F3F1ED",
+            "#F6D5A7",
+            "#E69F00",
+            "#D55E00"
+          ]
+        },
+        "legend": {
+          "title": "Leave Days",
+          "orient": "bottom",
+          "direction": "horizontal",
+          "gradientLength": 160
+        }
+      },
+      "tooltip": [
+        {
+          "field": "Month",
+          "title": "Month"
+        },
+        {
+          "field": "Day",
+          "title": "Day of Week"
+        },
+        {
+          "field": "Absences",
+          "title": "Leave Days",
+          "format": ".1f"
+        },
+        {
+          "field": "LateArrivals",
+          "title": "Late Arrivals (>9AM)"
+        },
+        {
+          "field": "EarlyDepartures",
+          "title": "Early Departures (<6PM)"
+        },
+        {
+          "field": "Attendance",
+          "title": "Present Days (FILO)"
+        }
+      ]
+    },
+    "config": {
+      "font": "DM Sans",
+      "background": "transparent",
+      "view": {
+        "stroke": "transparent"
+      },
+      "axis": {
+        "labelColor": "#3D4554",
+        "domainColor": "transparent",
+        "tickColor": "transparent"
+      }
+    }
+  },
+  "punctuality_combo": {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "data": {
+      "url": "data/filo_punctuality.json"
+    },
+    "width": "container",
+    "height": 245,
+    "autosize": {
+      "type": "fit",
+      "contains": "padding"
+    },
+    "layer": [
+      {
+        "mark": {
+          "type": "bar",
+          "color": "#E69F00",
+          "opacity": 0.85,
+          "cornerRadiusTopLeft": 4,
+          "cornerRadiusTopRight": 4,
+          "width": 26
+        },
+        "encoding": {
+          "x": {
+            "field": "Month",
+            "type": "ordinal",
+            "sort": [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug",
+              "Sep",
+              "Oct"
+            ],
+            "axis": {
+              "labelAngle": 0,
+              "title": null,
+              "labelFontSize": 11
+            }
+          },
+          "y": {
+            "field": "LatePct",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                105
+              ]
+            },
+            "axis": {
+              "title": "Late Arrivals After 9:00 AM (%)",
+              "titleColor": "#9A6900",
+              "gridColor": "#EEE9E1"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Month",
+              "title": "Month"
+            },
+            {
+              "field": "LoggedDays",
+              "title": "FILO Workdays"
+            },
+            {
+              "field": "LateDays",
+              "title": "Days After 9:00 AM"
+            },
+            {
+              "field": "EarlyDays",
+              "title": "Early Departures (<6 PM)"
+            },
+            {
+              "field": "LatePct",
+              "title": "Late Rate (%)",
+              "format": ".1f"
+            },
+            {
+              "field": "AvgHours",
+              "title": "Avg Time on Site (hrs)",
+              "format": ".2f"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "type": "line",
+          "color": "#1B365D",
+          "strokeWidth": 2.5,
+          "point": {
+            "filled": true,
+            "fill": "#1B365D",
+            "stroke": "#FFFFFF",
+            "strokeWidth": 1.5,
+            "size": 65
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "Month",
+            "type": "ordinal",
+            "sort": [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May",
+              "Jun",
+              "Jul",
+              "Aug",
+              "Sep",
+              "Oct"
+            ]
+          },
+          "y": {
+            "field": "AvgHours",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                7,
+                13
+              ]
+            },
+            "axis": {
+              "title": "Avg Daily Time on Site (Hours)",
+              "titleColor": "#1B365D",
+              "orient": "right",
+              "grid": false
+            }
+          }
+        }
+      }
+    ],
+    "resolve": {
+      "scale": {
+        "y": "independent"
+      }
+    },
+    "config": {
+      "font": "DM Sans",
+      "background": "transparent",
+      "view": {
+        "stroke": "transparent"
+      },
+      "axis": {
+        "labelColor": "#555",
+        "domainColor": "#DDD6CC",
+        "tickColor": "#DDD6CC"
+      }
+    }
+  },
+  "daily_arrival_scatter": {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "data": {
+      "url": "data/filo_daily.json"
+    },
+    "width": "container",
+    "height": 270,
+    "autosize": {
+      "type": "fit",
+      "contains": "padding"
+    },
+    "layer": [
+      {
+        "mark": {
+          "type": "circle",
+          "size": 62,
+          "opacity": 0.88,
+          "stroke": "#FFFFFF",
+          "strokeWidth": 0.9
+        },
+        "encoding": {
+          "x": {
+            "field": "Date",
+            "type": "temporal",
+            "scale": {
+              "domain": [
+                "2026-01-20",
+                "2026-10-30"
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "%b",
+              "values": [
+                "2026-02-01",
+                "2026-03-01",
+                "2026-04-01",
+                "2026-05-01",
+                "2026-06-01",
+                "2026-07-01",
+                "2026-08-01",
+                "2026-09-01",
+                "2026-10-01"
+              ],
+              "labelFontSize": 11,
+              "gridColor": "#EEE9E1"
+            }
+          },
+          "y": {
+            "field": "EntryHour",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                7,
+                16
+              ]
+            },
+            "axis": {
+              "title": "First Entry Time",
+              "values": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              "labelExpr": "datum.value === 12 ? '12 PM' : datum.value > 12 ? (datum.value - 12) + ' PM' : datum.value + ' AM'",
+              "gridColor": "#EEE9E1",
+              "labelFontSize": 10.5
+            }
+          },
+          "color": {
+            "field": "Status",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "On-Time (<=9 AM)",
+                "Late Arrival (>9 AM)",
+                "Early Departure (<6 PM)",
+                "Access Anomaly (Exit-as-Entry)"
+              ],
+              "range": [
+                "#009E73",
+                "#E69F00",
+                "#0072B2",
+                "#CC79A7"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "title": null,
+              "labelFontSize": 11
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Date",
+              "type": "temporal",
+              "title": "Date",
+              "format": "%d %b %Y (%a)"
+            },
+            {
+              "field": "EntryTime",
+              "title": "First Entry"
+            },
+            {
+              "field": "ExitTime",
+              "title": "Last Exit"
+            },
+            {
+              "field": "HoursOnSite",
+              "title": "Hours on Site",
+              "format": ".2f"
+            },
+            {
+              "field": "Status",
+              "title": "Classification"
+            }
+          ]
+        }
+      },
+      {
+        "data": {
+          "values": [
+            {
+              "cutoff": 9.0
+            }
+          ]
+        },
+        "mark": {
+          "type": "rule",
+          "color": "#D55E00",
+          "strokeDash": [
+            5,
+            4
+          ],
+          "strokeWidth": 1.6
+        },
+        "encoding": {
+          "y": {
+            "field": "cutoff",
+            "type": "quantitative"
+          }
+        }
+      },
+      {
+        "data": {
+          "values": [
+            {
+              "Date": "2026-02-02",
+              "cutoff": 9.0,
+              "label": "9:00 AM Start"
+            }
+          ]
+        },
+        "mark": {
+          "type": "text",
+          "align": "left",
+          "dy": -7,
+          "fontSize": 10.5,
+          "fontWeight": 700,
+          "color": "#D55E00"
+        },
+        "encoding": {
+          "x": {
+            "field": "Date",
+            "type": "temporal"
+          },
+          "y": {
+            "field": "cutoff",
+            "type": "quantitative"
+          },
+          "text": {
+            "field": "label"
+          }
+        }
+      }
+    ],
+    "config": {
+      "font": "DM Sans",
+      "background": "transparent",
+      "view": {
+        "stroke": "transparent"
+      },
+      "axis": {
+        "labelColor": "#555",
+        "domainColor": "#DDD6CC",
+        "tickColor": "#DDD6CC"
+      }
+    }
+  },
+  "leave_type_bar": {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "data": {
+      "url": "data/leave_by_type.json"
+    },
+    "width": "container",
+    "height": 250,
+    "autosize": {
+      "type": "fit",
+      "contains": "padding"
+    },
+    "padding": {
+      "right": 18
+    },
+    "layer": [
+      {
+        "mark": {
+          "type": "bar",
+          "height": 26,
+          "cornerRadiusTopRight": 4,
+          "cornerRadiusBottomRight": 4
+        },
+        "encoding": {
+          "y": {
+            "field": "Type",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "labelFontSize": 11,
+              "labelLimit": 120
+            }
+          },
+          "x": {
+            "field": "Days",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                24
+              ]
+            },
+            "axis": {
+              "title": "Total Days YTD (Jan\u2013Nov)",
+              "gridColor": "#EEE9E1",
+              "labelFontSize": 10.5
+            }
+          },
+          "color": {
+            "field": "Type",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Sick Leave",
+                "No Pay Leave",
+                "Annual Leave",
+                "Emergency Leave",
+                "Training"
+              ],
+              "range": [
+                "#E69F00",
+                "#D55E00",
+                "#0072B2",
+                "#CC79A7",
+                "#56B4E9"
+              ]
+            },
+            "legend": null
+          },
+          "tooltip": [
+            {
+              "field": "Type",
+              "title": "Category"
+            },
+            {
+              "field": "Days",
+              "title": "Total Days",
+              "format": ".1f"
+            },
+            {
+              "field": "Episodes",
+              "title": "Recorded Entries"
+            },
+            {
+              "field": "Status",
+              "title": "Governance Note"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "type": "text",
+          "align": "left",
+          "dx": 6,
+          "fontSize": 11,
+          "fontWeight": 700,
+          "color": "#1A1F2B",
+          "clip": false
+        },
+        "encoding": {
+          "y": {
+            "field": "Type",
+            "type": "nominal",
+            "sort": "-x"
+          },
+          "x": {
+            "field": "Days",
+            "type": "quantitative"
+          },
+          "text": {
+            "field": "Label"
+          }
+        }
+      }
+    ],
+    "config": {
+      "font": "DM Sans",
+      "background": "transparent",
+      "view": {
+        "stroke": "transparent"
+      },
+      "axis": {
+        "labelColor": "#555",
+        "domainColor": "#DDD6CC",
+        "tickColor": "#DDD6CC"
+      }
+    }
+  },
+  "dow_absences_bar": {
+    "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+    "data": {
+      "url": "data/dow_absences.json"
+    },
+    "width": "container",
+    "height": 250,
+    "autosize": {
+      "type": "fit",
+      "contains": "padding"
+    },
+    "layer": [
+      {
+        "mark": {
+          "type": "bar",
+          "cornerRadiusTopLeft": 4,
+          "cornerRadiusTopRight": 4,
+          "width": 44
+        },
+        "encoding": {
+          "x": {
+            "field": "Day",
+            "type": "ordinal",
+            "sort": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "axis": {
+              "labelAngle": 0,
+              "title": null,
+              "labelFontSize": 11
+            }
+          },
+          "y": {
+            "field": "Days",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                17
+              ]
+            },
+            "axis": {
+              "title": "Total Absence Days YTD",
+              "gridColor": "#EEE9E1"
+            }
+          },
+          "color": {
+            "condition": {
+              "test": "datum.Day === 'Mon' || datum.Day === 'Fri'",
+              "value": "#D55E00"
+            },
+            "value": "#0072B2"
+          },
+          "tooltip": [
+            {
+              "field": "Day",
+              "title": "Day of Week"
+            },
+            {
+              "field": "Days",
+              "title": "Total Leave Days",
+              "format": ".1f"
+            },
+            {
+              "field": "SharePct",
+              "title": "Share of Absences (%)",
+              "format": ".1f"
+            },
+            {
+              "field": "Note",
+              "title": "Pattern Note"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "type": "text",
+          "dy": -8,
+          "fontSize": 11,
+          "fontWeight": 700,
+          "color": "#1A1F2B"
+        },
+        "encoding": {
+          "x": {
+            "field": "Day",
+            "type": "ordinal",
+            "sort": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ]
+          },
+          "y": {
+            "field": "Days",
+            "type": "quantitative"
+          },
+          "text": {
+            "field": "Label"
+          }
+        }
+      }
+    ],
+    "config": {
+      "font": "DM Sans",
+      "background": "transparent",
+      "view": {
+        "stroke": "transparent"
+      },
+      "axis": {
+        "labelColor": "#555",
+        "domainColor": "#DDD6CC",
+        "tickColor": "#DDD6CC"
+      }
+    }
+  }
+}

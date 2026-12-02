@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YTD Employee Attendance &amp; Leave Governance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-tagline">Genting Berhad · Secretarial Department · YTD 2026 Review</p>
+      <h1 class="hero-title">Attendance &amp; Leave<br><em>Governance Review</em></h1>
+      <p class="hero-subtitle">
+        Year-to-Date analysis for <strong>Amanda Wong Suet Yee (ID: 92000984)</strong> combining
+        access-control FILO logs (Jan–Oct 2026) and HR leave records (Jan–Nov 2026) to surface
+        attendance trends, punctuality drift, leave depletion, and actionable management risks.
+      </p>
+    </div>
+    <div class="hero-kpis">
+      <div class="kpi-pill">
+        <div class="kpi-val">50.0 Days</div>
+        <div class="kpi-label">Total YTD Leave (Excl. Training)</div>
+      </div>
+      <div class="kpi-pill alert">
+        <div class="kpi-val">17.0 Days</div>
+        <div class="kpi-label">No Pay Leave (Jun–Nov Surge)</div>
+      </div>
+      <div class="kpi-pill">
+        <div class="kpi-val">10.6 hrs</div>
+        <div class="kpi-label">Avg Daily Time on Site (Weekdays)</div>
+      </div>
+      <div class="kpi-pill warn">
+        <div class="kpi-val">100%</div>
+        <div class="kpi-label">Late Arrivals in Oct (15/15 Days)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="section-nav">
+  <div class="section-nav-inner">
+    <a href="#sec-overview">01 · Monthly Overview &amp; Heatmap</a>
+    <a href="#sec-punctuality">02 · Punctuality &amp; Workload</a>
+    <a href="#sec-leave">03 · Leave &amp; Clustering</a>
+    <a href="#sec-risks">04 · Risks &amp; Recommendations</a>
+  </div>
+</nav>
+
+<main class="dashboard">
+
+  <section class="section" id="sec-overview">
+    <div class="section-header">
+      <div>
+        <p class="section-num">01 · Attendance Trends &amp; Heatmap</p>
+        <h2 class="section-title">Absences Escalated in H2 as Paid Entitlements Ran Out</h2>
+        <p class="section-subtitle">
+          Monthly absenteeism averaged 4.5 days/month YTD—more than double typical corporate benchmarks (~1.5–2.0 days/month)—shifting from Annual &amp; Sick Leave in H1 to No Pay Leave from June onward.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <p class="card-title">Monthly Leave Consumption by Type (Jan–Nov 2026)</p>
+        <p class="card-subtitle">Stacked days vs. 2.0-day/month organisational benchmark · Hover for exact breakdown</p>
+        <div class="chart-wrap" id="chart-monthly-leave"></div>
+      </div>
+      <div class="card">
+        <p class="card-title">Monthly Attendance &amp; Behaviour Heatmap (Month × Day of Week)</p>
+        <p class="card-subtitle">Switch metric to inspect absences, late arrivals, early departures, or present days</p>
+        <div class="filter-bar" id="heatmap-filter">
+          <button class="filter-btn active" data-metric="Absences">Leave &amp; Absences</button>
+          <button class="filter-btn" data-metric="LateArrivals">Late Arrivals (&gt;9 AM)</button>
+          <button class="filter-btn" data-metric="EarlyDepartures">Early Dep. (&lt;6 PM)</button>
+          <button class="filter-btn" data-metric="Attendance">Present Days (FILO)</button>
+        </div>
+        <div class="chart-wrap" id="chart-dow-heatmap"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="sec-punctuality">
+    <div class="section-header">
+      <div>
+        <p class="section-num">02 · Punctuality &amp; Hours on Site (FILO Analysis)</p>
+        <h2 class="section-title">Late Morning Starts Masked by Consistently Long 10–12 Hour Days</h2>
+        <p class="section-subtitle">
+          FILO access records (142 weekday logs + 2 Saturday entries, 26 Jan–23 Oct) reveal a sharp punctuality drift after June, paired with habitual late-evening exits—pointing to fatigue or schedule misalignment rather than low work hours.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-3-2" style="align-items:stretch; margin-bottom:24px;">
+      <div class="card">
+        <p class="card-title">Monthly Punctuality Rate vs. Average Time on Site</p>
+        <p class="card-subtitle">Amber bars = % of weekdays arriving after 9:00 AM · Navy line = avg hours on site</p>
+        <div class="chart-wrap" id="chart-punctuality-trend"></div>
+      </div>
+      <div class="card insight-card">
+        <p class="card-title">Key FILO Findings</p>
+        <p class="card-subtitle">What the access-control timestamps reveal</p>
+        <div class="insight-list">
+          <div class="insight-entry">
+            <span class="badge warn">Drift</span>
+            <div>
+              <div class="insight-headline">Late arrivals jumped from 28% (Apr) to 100% (Oct)</div>
+              <div class="insight-body">Overall, 82 of 142 weekdays (57.7%) started past 9:00 AM. From July onward, late arrivals climbed steadily (68% → 78% → 77% → 100%).</div>
+            </div>
+          </div>
+          <div class="insight-entry">
+            <span class="badge info">Hours</span>
+            <div>
+              <div class="insight-headline">10.6h average daily stay; exits routinely 7:30–9:00 PM</div>
+              <div class="insight-body">Despite late starts, daily stays averaged 10.60 hours, with only 4 early departures (&lt;6:00 PM) all year and 14 days hitting the 12:00:00 system cap.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Daily First-Entry Timeline (Jan–Oct 2026)</p>
+      <p class="card-subtitle">Each dot = one logged workday · Filter by arrival status to isolate late starts or access anomalies · Dashed line = 9:00 AM start</p>
+      <div class="filter-bar" id="scatter-filter">
+        <button class="filter-btn active" data-status="All">All Workdays (142)</button>
+        <button class="filter-btn" data-status="Late">Late Arrivals (&gt;9 AM)</button>
+        <button class="filter-btn" data-status="OnTime">On-Time (≤9 AM)</button>
+        <button class="filter-btn" data-status="Anomalies">Anomalies &amp; Early Dep.</button>
+      </div>
+      <div class="chart-wrap" id="chart-daily-scatter"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="sec-leave">
+    <div class="section-header">
+      <div>
+        <p class="section-num">03 · Leave Consumption &amp; Clustering</p>
+        <h2 class="section-title">Entitlements Depleted Early; Strong Monday/Friday &amp; Holiday Clustering</h2>
+        <p class="section-subtitle">
+          Annual Leave was 100% consumed by May and Sick Leave by September. Nearly half (47%) of all absence days fell on Mondays or Fridays, with recurring multi-day blocks bridging public holidays.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="align-items:stretch;">
+      <div class="card">
+        <p class="card-title">YTD Leave Consumption by Type (Jan–Nov 2026)</p>
+        <p class="card-subtitle">Total days consumed · Training (1.0 day) shown separately as non-absence</p>
+        <div class="chart-wrap" id="chart-leave-type"></div>
+      </div>
+      <div class="card">
+        <p class="card-title">Absences by Day of Week (Weekend-Adjacent Concentration)</p>
+        <p class="card-subtitle">Mondays (28%) &amp; Fridays (19%) account for 47% of all leave days · Hover for pattern notes</p>
+        <div class="chart-wrap" id="chart-dow-absences"></div>
+      </div>
+    </div>
+
+    <div class="card narrative-card" style="margin-top:24px;">
+      <div class="narrative-inner">
+        <div class="narrative-text-block">
+          <p class="narrative-heading">Notable Public Holiday &amp; Multi-Day Clustering Episodes</p>
+          <p class="narrative-body">
+            <strong>CNY Bridge (Feb):</strong> Annual Leave taken on Mon 16 Feb and Thu 19 Feb directly bracketed Chinese New Year (17–18 Feb). &nbsp;|&nbsp;
+            <strong>March Extended Block:</strong> 5-day Annual Leave (2–6 Mar) immediately followed by Sick Leave on Mon 9 Mar (10 consecutive calendar days away). &nbsp;|&nbsp;
+            <strong>Labour Day Bridge (May):</strong> Full week of Sick/Annual Leave (4–8 May) directly extended Labour Day (Fri 1 May). &nbsp;|&nbsp;
+            <strong>Merdeka Bridge (Sep):</strong> 4 days of NPL/SL (1–4 Sep) directly followed Merdeka Day (Mon 31 Aug). &nbsp;|&nbsp;
+            <strong>Recurring Health Cycle:</strong> Multi-day cramp/pain absences appeared in early-month clusters (1–4 Sep, 2–5 Nov) alongside respiratory/URTI spells (23–24 Jul, 22–25 Sep).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="section" id="sec-risks">
+    <div class="section-header">
+      <div>
+        <p class="section-num">04 · Governance Risks &amp; Management Actions</p>
+        <h2 class="section-title">Recommended Dual-Track Action: Wellness Support &amp; Attendance Governance</h2>
+        <p class="section-subtitle">
+          The data shows both genuine recurring health/fatigue signals and procedural compliance gaps. A balanced management response protects employee wellbeing while restoring operational predictability.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <p class="card-title">Priority Risk Flags Warranting Attention</p>
+        <p class="card-subtitle">Specific anomalies identified from HR remarks and FILO logs</p>
+        <div class="insight-list">
+          <div class="insight-entry">
+            <span class="badge alert">High</span>
+            <div>
+              <div class="insight-headline">Late Same-Day WhatsApp Notifications &amp; Split-Day Changes</div>
+              <div class="insight-body">Multiple absences were notified via WhatsApp around 8:53–9:22 AM (at or after 9:00 AM start time), sometimes starting as AM half-day and converting to full-day in the afternoon (e.g., 10 Aug, 26 Oct, 2 Nov).</div>
+            </div>
+          </div>
+          <div class="insight-entry">
+            <span class="badge alert">High</span>
+            <div>
+              <div class="insight-headline">Unverified NPL &amp; Delayed Supporting Documents</div>
+              <div class="insight-body">On 6 Nov, full-day NPL was taken with no reason or supporting document provided. Several MC chits were sighted days after return (e.g., 2–5 Nov MCs sighted 10 Nov).</div>
+            </div>
+          </div>
+          <div class="insight-entry">
+            <span class="badge warn">Med</span>
+            <div>
+              <div class="insight-headline">Access-Card Integrity &amp; Off-Hours Activity</div>
+              <div class="insight-body">Six weekday Exit-as-Entry logs, one unbadged exit (2 Oct), an overnight stay (21 Feb 12:29–2:01 AM), and a 2-minute Saturday entry (29 Aug) require clarification against WFH/out-of-office approvals.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Actionable Management Recommendations</p>
+        <p class="card-subtitle">Practical next steps for Manager &amp; HR alignment</p>
+        <div class="insight-list">
+          <div class="insight-entry">
+            <span class="badge good">1</span>
+            <div>
+              <div class="insight-headline">Conduct a Supportive 1-on-1 Wellness &amp; Workload Review</div>
+              <div class="insight-body">Address the 10.6h average daily stay and recurring medical episodes (cramps, high BP, URTI). Check whether evening overtime is driving morning fatigue and late starts, and rebalance secretarial workload where needed.</div>
+            </div>
+          </div>
+          <div class="insight-entry">
+            <span class="badge info">2</span>
+            <div>
+              <div class="insight-headline">Reinforce Clear Notification &amp; Documentation SLAs</div>
+              <div class="insight-body">Establish a firm pre-start notification cutoff (e.g., before 8:30 AM) and require timely Workday submission + MC/supporting documentation within 24–48 hours of return, especially for NPL approvals.</div>
+            </div>
+          </div>
+          <div class="insight-entry">
+            <span class="badge info">3</span>
+            <div>
+              <div class="insight-headline">Implement a 60-Day Punctuality &amp; Access-Badge Check-In</div>
+              <div class="insight-body">Set clear expectations on 9:00 AM core-hour arrival (or formalize staggered hours if operationally viable) and remind staff to badge both entry and exit doors to eliminate tailgating anomalies.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <strong>Genting Berhad · YTD Employee Attendance &amp; Leave Governance Dashboard</strong><br>
+  Data sources: Scheduled FILO First Entry / Last Exit Report (26 Jan – 23 Oct 2026) · HR Leave Records (05 Jan – 23 Nov 2026)<br>
+  Prepared for Management Review · Color-Blind Safe Palette (Okabe-Ito) · Built with Vega-Lite
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

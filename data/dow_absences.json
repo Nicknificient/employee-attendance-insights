@@ -1,0 +1,37 @@
+[
+  {
+    "Day": "Mon",
+    "Days": 14.0,
+    "SharePct": 28.0,
+    "Label": "14.0d (28%)",
+    "Note": "Highest absence day; frequent weekend extensions & pre-holiday bridges"
+  },
+  {
+    "Day": "Tue",
+    "Days": 10.0,
+    "SharePct": 20.0,
+    "Label": "10.0d (20%)",
+    "Note": "Often part of multi-day Mon-Tue or post-holiday blocks"
+  },
+  {
+    "Day": "Wed",
+    "Days": 8.5,
+    "SharePct": 17.0,
+    "Label": "8.5d (17%)",
+    "Note": "Mid-week sick leave & full-week leave blocks"
+  },
+  {
+    "Day": "Thu",
+    "Days": 8.0,
+    "SharePct": 16.0,
+    "Label": "8.0d (16%)",
+    "Note": "Includes CNY post-holiday (19 Feb) & multi-day illness blocks"
+  },
+  {
+    "Day": "Fri",
+    "Days": 9.5,
+    "SharePct": 19.0,
+    "Label": "9.5d (19%)",
+    "Note": "Second-highest weekend-adjacent day; strong long-weekend clustering"
+  }
+]

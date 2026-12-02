@@ -1,0 +1,37 @@
+[
+  {
+    "Type": "Sick Leave",
+    "Days": 18.0,
+    "Episodes": 17,
+    "Label": "18.0d (36%)",
+    "Status": "Entitlement exhausted 23 Sep; subsequent MCs converted to NPL"
+  },
+  {
+    "Type": "No Pay Leave",
+    "Days": 17.0,
+    "Episodes": 17,
+    "Label": "17.0d (34%)",
+    "Status": "Triggered after AL & SL depletion; 1 unverified day (6 Nov)"
+  },
+  {
+    "Type": "Annual Leave",
+    "Days": 14.0,
+    "Episodes": 15,
+    "Label": "14.0d (28%)",
+    "Status": "100% consumed by 29 May; heavy holiday/weekend bridging"
+  },
+  {
+    "Type": "Emergency Leave",
+    "Days": 1.0,
+    "Episodes": 1,
+    "Label": "1.0d (2%)",
+    "Status": "26 Oct full-day unwell via WhatsApp"
+  },
+  {
+    "Type": "Training",
+    "Days": 1.0,
+    "Episodes": 2,
+    "Label": "1.0d (Excl.)",
+    "Status": "Non-absence: EPF Talk (Jul) & Sustainability Webinar (Sep)"
+  }
+]

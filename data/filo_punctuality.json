@@ -1,0 +1,82 @@
+[
+  {
+    "Month": "Jan",
+    "LoggedDays": 5,
+    "LateDays": 4,
+    "EarlyDays": 0,
+    "LatePct": 80.0,
+    "AvgHours": 8.76
+  },
+  {
+    "Month": "Feb",
+    "LoggedDays": 14,
+    "LateDays": 4,
+    "EarlyDays": 1,
+    "LatePct": 28.6,
+    "AvgHours": 10.9
+  },
+  {
+    "Month": "Mar",
+    "LoggedDays": 13,
+    "LateDays": 8,
+    "EarlyDays": 0,
+    "LatePct": 61.5,
+    "AvgHours": 10.76
+  },
+  {
+    "Month": "Apr",
+    "LoggedDays": 18,
+    "LateDays": 5,
+    "EarlyDays": 1,
+    "LatePct": 27.8,
+    "AvgHours": 10.24
+  },
+  {
+    "Month": "May",
+    "LoggedDays": 11,
+    "LateDays": 4,
+    "EarlyDays": 0,
+    "LatePct": 36.4,
+    "AvgHours": 11.02
+  },
+  {
+    "Month": "Jun",
+    "LoggedDays": 16,
+    "LateDays": 5,
+    "EarlyDays": 1,
+    "LatePct": 31.2,
+    "AvgHours": 11.0
+  },
+  {
+    "Month": "Jul",
+    "LoggedDays": 19,
+    "LateDays": 13,
+    "EarlyDays": 0,
+    "LatePct": 68.4,
+    "AvgHours": 10.65
+  },
+  {
+    "Month": "Aug",
+    "LoggedDays": 18,
+    "LateDays": 14,
+    "EarlyDays": 0,
+    "LatePct": 77.8,
+    "AvgHours": 10.89
+  },
+  {
+    "Month": "Sep",
+    "LoggedDays": 13,
+    "LateDays": 10,
+    "EarlyDays": 1,
+    "LatePct": 76.9,
+    "AvgHours": 9.9
+  },
+  {
+    "Month": "Oct",
+    "LoggedDays": 15,
+    "LateDays": 15,
+    "EarlyDays": 0,
+    "LatePct": 100.0,
+    "AvgHours": 10.71
+  }
+]

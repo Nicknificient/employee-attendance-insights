@@ -1,0 +1,90 @@
+[
+  {
+    "Month": "Jan",
+    "Annual": 1.0,
+    "Sick": 2.0,
+    "NoPay": 0.0,
+    "Emergency": 0.0,
+    "TotalLeave": 3.0
+  },
+  {
+    "Month": "Feb",
+    "Annual": 2.5,
+    "Sick": 0.0,
+    "NoPay": 0.0,
+    "Emergency": 0.0,
+    "TotalLeave": 2.5
+  },
+  {
+    "Month": "Mar",
+    "Annual": 5.0,
+    "Sick": 2.0,
+    "NoPay": 0.0,
+    "Emergency": 0.0,
+    "TotalLeave": 7.0
+  },
+  {
+    "Month": "Apr",
+    "Annual": 2.5,
+    "Sick": 2.0,
+    "NoPay": 0.0,
+    "Emergency": 0.0,
+    "TotalLeave": 4.5
+  },
+  {
+    "Month": "May",
+    "Annual": 3.0,
+    "Sick": 4.0,
+    "NoPay": 0.0,
+    "Emergency": 0.0,
+    "TotalLeave": 7.0
+  },
+  {
+    "Month": "Jun",
+    "Annual": 0.0,
+    "Sick": 1.0,
+    "NoPay": 2.0,
+    "Emergency": 0.0,
+    "TotalLeave": 3.0
+  },
+  {
+    "Month": "Jul",
+    "Annual": 0.0,
+    "Sick": 4.0,
+    "NoPay": 0.0,
+    "Emergency": 0.0,
+    "TotalLeave": 4.0
+  },
+  {
+    "Month": "Aug",
+    "Annual": 0.0,
+    "Sick": 0.0,
+    "NoPay": 1.0,
+    "Emergency": 0.0,
+    "TotalLeave": 1.0
+  },
+  {
+    "Month": "Sep",
+    "Annual": 0.0,
+    "Sick": 3.0,
+    "NoPay": 5.0,
+    "Emergency": 0.0,
+    "TotalLeave": 8.0
+  },
+  {
+    "Month": "Oct",
+    "Annual": 0.0,
+    "Sick": 0.0,
+    "NoPay": 2.5,
+    "Emergency": 1.0,
+    "TotalLeave": 3.5
+  },
+  {
+    "Month": "Nov",
+    "Annual": 0.0,
+    "Sick": 0.0,
+    "NoPay": 6.5,
+    "Emergency": 0.0,
+    "TotalLeave": 6.5
+  }
+]
